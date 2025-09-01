@@ -1,0 +1,19 @@
+﻿@model System.Data.DataSet
+@{
+    ViewBag.Title = "Detalle de Película";
+    var t = (Model != null && Model.Tables.Count > 0) ? Model.Tables[0] : null;
+    var r = (t != null && t.Rows.Count > 0) ? t.Rows[0] : null;
+}
+
+@if (r == null)
+{
+    <p>No se encontro la película</p>
+}
+else
+{
+    <h2>@r["Titulo"]</h2>
+    <p>@r["Sinopsis"]</p>
+    <p><b>Director:</b> @r["Director"]</p>
+    <p><b>Duración:</b> @r["Duracion"]</p>
+    <p><b>Reparto:</b> @r["Reparto"]</p>
+}

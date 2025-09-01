@@ -1,0 +1,29 @@
+﻿@model System.Data.DataSet
+@{
+    ViewBag.Title = "Nuestros Cines";
+    var t = (Model != null && Model.Tables.Count > 0) ? Model.Tables[0] : null;
+}
+
+<h1>Nuestros Cines</h1>
+
+@if (t == null || t.Rows.Count == 0)
+{
+    <p>No hay cines para mostrar.</p>
+}
+else
+{
+    foreach (System.Data.DataRow r in t.Rows)
+    {
+        var id = System.Convert.ToInt32(r["id"]);
+        var razon = r["RazonSocial"]?.ToString();
+        var dir = r["Direccion"]?.ToString();
+        var tel = r.Table.Columns.Contains("Telefonos") ? r["Telefonos"]?.ToString() : null;
+
+        <div class="contenido-cine">
+            <h4>@razon</h4>
+            <span>@dir<br />Tel: @tel</span>
+            <a href="@Url.Action("Detalle", "Cines", new { id = id })">Ver detalle</a>
+        </div>
+    }
+}
+

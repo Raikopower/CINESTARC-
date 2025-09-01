@@ -1,0 +1,17 @@
+﻿@model System.Data.DataSet
+@{
+    ViewBag.Title = "Detalle del Cine";
+    var t = (Model != null && Model.Tables.Count > 0) ? Model.Tables[0] : null;
+    var r = (t != null && t.Rows.Count > 0) ? t.Rows[0] : null;
+}
+
+@if (r == null)
+{
+    <p>No se encontró el cine.</p>
+}
+else
+{
+    <h2>@r["RazonSocial"]</h2>
+    <p>@r["Direccion"]</p>
+    <p>Tel: @r["Telefonos"]</p>
+}

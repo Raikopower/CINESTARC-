@@ -1,0 +1,25 @@
+﻿@model System.Data.DataSet
+@{
+    var estado = (Request["id"] ?? "cartelera");
+    ViewBag.Title = estado == "estrenos" ? "Próximos estrenos" : "Cartelera";
+    var t = (Model != null && Model.Tables.Count > 0) ? Model.Tables[0] : null;
+}
+
+<h1>@ViewBag.Title</h1>
+
+@if (t == null || t.Rows.Count == 0)
+{
+    <p>No hay películas</p>
+}
+else
+{
+    foreach (System.Data.DataRow r in t.Rows)
+    {
+        var id = System.Convert.ToInt32(r["id"]);
+        <div class="contenido-pelicula">
+            <h3>@r["Titulo"]</h3>
+            <p>@r["Sinopsis"]</p>
+            <a href="@Url.Action("Detalle", "Peliculas", new { id = id })">Ver detalle</a>
+        </div>
+    }
+}

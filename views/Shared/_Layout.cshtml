@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Multicines Cinestar</title>
+    <link href="~/Content/css/estilos.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <header>
+        <div class="area-logo">
+            <a href="@Url.Action("Index","Cines")">
+                <img src="~/Content/img/varios/logo-cinestar.png" alt="Cinestar" />
+            </a>
+        </div>
+        <nav class="menu">
+            <ul class="menu-principal">
+                <li><a href="@Url.Action("Index","Peliculas", new { id = "cartelera" })">Cartelera</a></li>
+                <li><a href="@Url.Action("Index","Peliculas", new { id = "estrenos" })">Próximos estrenos</a></li>
+                <li><a href="@Url.Action("Index","Cines")">Nuestros Cines</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="contenido">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <p>Copyright © @DateTime.Now.Year ® Multicines CINESTAR</p>
+    </footer>
+</body>
+</html>
